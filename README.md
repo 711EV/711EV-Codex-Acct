@@ -40,7 +40,8 @@ Windows / macOS 桌面客户端
 
 ## 关于我们
 
-- 711EV导航：[https://www.711ev.com](https://www.711ev.com)
-- 711EV文档：[https://docs.711ev.com](https://docs.711ev.com)
-- 711EV中转：[https://ai.711ev.com](https://ai.711ev.com)
-- 711EV商店：[https://store.711ev.com](https://store.711ev.com)
+- [711EV导航](https://www.711ev.com)
+- [711EV文档](https://docs.711ev.com)
+- [711EV中转](https://ai.711ev.com)
+- [711EV商店](https://store.711ev.com)
+- [QQ 交流群](https://qm.qq.com/q/e9xHZxgN4Q)
