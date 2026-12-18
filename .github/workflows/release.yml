@@ -46,7 +46,11 @@ jobs:
           )
           $cloned = $false
           foreach ($authHeader in $authHeaders) {
-            if (Test-Path -LiteralPath 'source') { Remove-Item -LiteralPath 'source' -Recurse -Force }
+            if (Test-Path -LiteralPath 'source') {
+              $checkout = Get-Item -LiteralPath 'source'
+              if ($checkout.LinkType -or $checkout.FullName -ne (Join-Path $env:GITHUB_WORKSPACE 'source')) { throw 'Unexpected checkout path' }
+              Remove-Item -LiteralPath $checkout.FullName -Recurse
+            }
             git -c "http.extraHeader=Authorization: $authHeader" clone @cloneArgs
             if ($LASTEXITCODE -eq 0) {
               $cloned = $true
@@ -117,7 +121,7 @@ jobs:
           if ($installers.Count -ne 1) { throw "Expected one Windows NSIS installer, found $($installers.Count)" }
           $signature = "$($installers[0].FullName).sig"
           if (-not (Test-Path -LiteralPath $signature)) { throw 'Windows updater signature is missing' }
-          New-Item -ItemType Directory -Path release-assets -Force | Out-Null
+          New-Item -ItemType Directory -Path release-assets | Out-Null
           $installerName = "ChatGPT-711EV-$version-Windows.exe"
           $signatureName = "ChatGPT-711EV-$version-Windows.exe.sig"
           Copy-Item $installers[0].FullName "release-assets/$installerName"
@@ -132,7 +136,7 @@ jobs:
 
   build-macos:
     name: Build macOS Universal package
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout private source
         shell: bash
