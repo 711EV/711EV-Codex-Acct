@@ -136,7 +136,7 @@ jobs:
 
   build-macos:
     name: Build macOS Universal package
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - name: Checkout private source
         shell: bash
